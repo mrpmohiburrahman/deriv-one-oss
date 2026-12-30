@@ -203,6 +203,8 @@ async def _fetch_url_content(url: str) -> str:
     - 500 KB response body cap
     - Strips HTML tags via BeautifulSoup before returning
     """
+    import httpx
+
     from url_fetch_guard import async_fetch_response, validate_fetch_url
 
     ok, err = validate_fetch_url(url)
