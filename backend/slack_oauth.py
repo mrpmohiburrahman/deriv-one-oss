@@ -413,11 +413,13 @@ def generate_manifest(
         "interactivity": {
             "is_enabled": False,
         },
-        "allowed_ip_address_ranges": list(_ALLOWED_IP_ADDRESS_RANGES),
         "org_deploy_enabled": False,
         "socket_mode_enabled": False,
         "token_rotation_enabled": False,
     }
+    ip_allowlist = _manifest_ip_allowlist()
+    if ip_allowlist:
+        settings["allowed_ip_address_ranges"] = ip_allowlist
     if event_subscriptions:
         settings["event_subscriptions"] = event_subscriptions
     return {
